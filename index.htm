@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABISAN TOP UP STORE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#101b38,#07506b);padding:28px 15px;text-align:center}
+header h1{color:#00e5ff;font-size:29px;margin:8px}
+header p{color:#c8d9eb}
+nav{background:#111b2d;padding:15px;text-align:center;position:sticky;top:0}
+nav a{color:white;text-decoration:none;margin:9px;font-size:13px}
+.hero{text-align:center;padding:55px 15px;background:radial-gradient(circle at top,#123d5a,#080d18 70%)}
+.hero h2{font-size:32px;color:#00e5ff}
+.hero p{color:#c5d5e9}
+.btn{display:inline-block;background:#00c878;color:#06150e;padding:13px 23px;border:0;border-radius:9px;font-weight:bold;text-decoration:none;cursor:pointer}
+section{padding:30px 15px;max-width:950px;margin:auto}
+h2.title{text-align:center;color:#00e5ff;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:#151f33;border:1px solid #2b4262;border-radius:15px;padding:23px;text-align:center}
+.card h3{font-size:19px}
+.diamond{font-size:35px}
+.price{color:#00e6a0;font-size:25px;font-weight:bold}
+.card .btn{width:100%;margin-top:10px}
+.orderbox{background:#151f33;border:1px solid #2b4262;border-radius:15px;padding:22px}
+input,select{width:100%;padding:14px;margin:9px 0;background:#0b1425;color:white;border:1px solid #344969;border-radius:8px;font-size:15px}
+.orderbox button{width:100%;margin-top:12px}
+footer{background:#111b2d;text-align:center;padding:30px;color:#b8c9df}
+.tag{color:#00e5ff;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="diamond">💎</div>
+<h1>ABISAN TOP UP STORE</h1>
+<p>FAST • SAFE • TRUSTED</p>
+</header>
+
+<nav>
+<a href="#home">HOME</a>
+<a href="#packages">DIAMONDS</a>
+<a href="#order">ORDER</a>
+<a href="#contact">CONTACT</a>
+</nav>
+
+<div class="hero" id="home">
+<p class="tag">WELCOME TO OUR STORE</p>
+<h2>FREE FIRE TOP UP</h2>
+<p>Get your favourite diamonds easily!</p>
+<a href="#packages" class="btn">BUY DIAMONDS</a>
+</div>
+
+<section id="packages">
+<h2 class="title">💎 DIAMOND PACKAGES</h2>
+<p style="text-align:center;color:#aabbd0;font-size:13px">Sample prices. Update them to your actual rates.</p>
+<div class="grid">
+
+<div class="card">
+<div class="diamond">💎</div>
+<h3>100 Diamonds</h3>
+<div class="price">Rs. 120</div>
+<button class="btn" onclick="pick('100 Diamonds - Rs.120')">ORDER NOW</button>
+</div>
+
+<div class="card">
+<div class="diamond">💎</div>
+<h3>310 Diamonds</h3>
+<div class="price">Rs. 350</div>
+<button class="btn" onclick="pick('310 Diamonds - Rs.350')">ORDER NOW</button>
+</div>
+
+<div class="card">
+<div class="diamond">💎</div>
+<h3>520 Diamonds</h3>
+<div class="price">Rs. 580</div>
+<button class="btn" onclick="pick('520 Diamonds - Rs.580')">ORDER NOW</button>
+</div>
+
+<div class="card">
+<div class="diamond">💎</div>
+<h3>1060 Diamonds</h3>
+<div class="price">Rs. 1100</div>
+<button class="btn" onclick="pick('1060 Diamonds - Rs.1100')">ORDER NOW</button>
+</div>
+
+</div>
+</section>
+
+<section id="order">
+<h2 class="title">🛒 PLACE YOUR ORDER</h2>
+<div class="orderbox">
+<form onsubmit="sendOrder(event)">
+<input id="customer" placeholder="Your Name" required>
+<input id="player" placeholder="Free Fire Player ID" required>
+<select id="package" required>
+<option value="">Select Diamond Package</option>
+<option>115 Diamonds - Rs.110</option>
+<option>240 Diamonds - Rs.220</option>
+<option>610 Diamonds - Rs.530</option>
+<option>1240 Diamonds - Rs.1030</option>
+</select>
+<button class="btn" type="submit">ORDER VIA WHATSAPP</button>
+</form>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="title">CONTACT US</h2>
+<div class="card">
+<h3>ABISAN TOP UP STORE</h3>
+<p>WhatsApp: 9707348659</p>
+<a class="btn" href="https://wa.me/9779707348659">CHAT WITH US</a>
+</div>
+</section>
+
+<footer>
+<h3>💎 ABISAN TOP UP STORE</h3>
+<p>Thank you for visiting our store!</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+function pick(value){
+document.getElementById('package').value=value;
+document.getElementById('order').scrollIntoView({behavior:'smooth'});
+}
+function sendOrder(e){
+e.preventDefault();
+let name=document.getElementById('customer').value;
+let player=document.getElementById('player').value;
+let pkg=document.getElementById('package').value;
+let message="Hello Abisan Top Up Store!\nName: "+name+"\nPlayer ID: "+player+"\nPackage: "+pkg;
+window.open("https://wa.me/9779707348659?text="+encodeURIComponent(message),"_blank");
+}
+</script>
+</body>
+</html>
